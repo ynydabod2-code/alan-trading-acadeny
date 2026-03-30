@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Trading Academy - Master ICT, SMC, SP Model & Risk Management</title>
+    <meta name="description" content="Professional trading courses: ICT, Smart Money Concepts, SP Model, SK, and comprehensive risk management strategies. Learn from experts and elevate your trading skills.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1e40af",
+                        secondary: "#0f172a",
+                        accent: "#3b82f6",
+                        "accent-light": "#60a5fa",
+                        "dark-bg": "#0f172a",
+                        "light-bg": "#f8fafc"
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    spacing: {
+                        '128': '32rem',
+                        '144': '36rem'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .section-padding {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+        @media (max-width: 768px) {
+            .section-padding {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white text-gray-800">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-secondary">Pro<span class="text-primary">Trading</span>Academy</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <ul id="nav-menu" class="flex space-x-8"></ul>
+                    <button id="enroll-cta" class="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">Enroll Now</button>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-2xl text-gray-700">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t">
+                <ul id="mobile-nav-menu" class="space-y-4 mt-4"></ul>
+                <button class="w-full bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition mt-4">Enroll Now</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white section-padding">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Master Professional Trading Strategies</h2>
+                <p class="text-xl mb-8 text-blue-100">Comprehensive courses in ICT, Smart Money Concepts, SP Model, SK, and Risk Management taught by industry experts.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-white text-primary px-8 py-3 rounded-lg font-bold text-lg hover:bg-gray-100 transition">View All Courses</button>
+                    <button class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-bold text-lg hover:bg-white hover:text-primary transition">Free Webinar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section class="bg-light-bg section-padding">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4">Featured Trading Courses</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Learn proven strategies from professional traders with years of market experience.</p>
+            </div>
+            
+            <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Course Categories -->
+    <section class="section-padding">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4">Trading Methodologies</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Specialized courses focusing on different trading approaches and concepts.</p>
+            </div>
+            
+            <div id="categories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Risk Management Section -->
+    <section class="bg-dark-bg text-white section-padding">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Risk Management Mastery</h2>
+                    <p class="text-gray-300">The most important skill for every successful trader. Learn to protect your capital while maximizing profits.</p>
+                </div>
+                
+                <div id="risk-features" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+                
+                <div class="text-center mt-12">
+                    <button class="bg-accent text-white px-8 py-3 rounded-lg font-bold text-lg hover:bg-blue-500 transition">Enroll in Risk Management Course</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="bg-light-bg section-padding">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4">Student Success Stories</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">See how our courses have transformed trading careers.</p>
+            </div>
+            
+            <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4">Frequently Asked Questions</h2>
+                    <p class="text-gray-600">Find answers to common questions about our trading courses.</p>
+                </div>
+                
+                <div id="faq-list" class="space-y-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white pt-12 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Pro<span class="text-accent-light">Trading</span>Academy</h3>
+                    </div>
+                    <p class="text-gray-400">Professional trading education for serious traders. Master the markets with proven strategies.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul id="footer-links-1" class="space-y-2 text-gray-400"></ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Courses</h4>
+                    <ul id="footer-links-2" class="space-y-2 text-gray-400"></ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-accent-light"></i>
+                            <span>support@protradingacademy.com</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-accent-light"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-accent-light"></i>
+                            <span>Dubai, UAE</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+                <p>&copy; 2024 Pro Trading Academy. All rights reserved. | <a href="#" class="text-accent-light hover:text-accent">Privacy Policy</a> | <a href="#" class="text-accent-light hover:text-accent">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data and Rendering -->
+    <script>
+        // Data Layer
+        const navigationData = [
+            { "label": "Home", "href": "#home", "icon": "fas fa-home" },
+            { "label": "Courses", "href": "#courses", "icon": "fas fa-graduation-cap" },
+            { "label": "Methodologies", "href": "#methodologies", "icon": "fas fa-chart-bar" },
+            { "label": "Risk Management", "href": "#risk", "icon": "fas fa-shield-alt" },
+            { "label": "Testimonials", "href": "#testimonials", "icon": "fas fa-star" },
+            { "label": "FAQ", "href": "#faq", "icon": "fas fa-question-circle" }
+        ];
+
+        const coursesData = [
+            {
+                "id": 1,
+                "title": "ICT (Inner Circle Trader) Mastery",
+                "description": "Complete Inner Circle Trader methodology covering market structure, order blocks, liquidity, and premium/discount concepts.",
+                "price": "$497",
+                "duration": "8 weeks",
+                "level": "Intermediate",
+                "features": ["Market Structure", "Order Blocks", "Liquidity Concepts", "Premium/Discount Zones"],
+                "image": "https://picsum.photos/400/250?random=101",
+                "alt": "ICT Trading Course"
+            },
+            {
+                "id": 2,
+                "title": "Smart Money Concepts (SMC)",
+                "description": "Learn how institutional traders move the markets. Identify accumulation, manipulation, and distribution phases.",
+                "price": "$397",
+                "duration": "6 weeks",
+                "level": "Advanced",
+                "features": ["Institutional Order Flow", "Market Manipulation", "Accumulation/Distribution", "Break of Structure"],
+                "image": "https://picsum.photos/400/250?random=102",
+                "alt": "Smart Money Concepts Course"
+            },
+            {
+                "id": 3,
+                "title": "SP Model (Supply & Demand)",
+                "description": "Master supply and demand zones, imbalance trading, and fair value gaps for high-probability entries.",
+                "price": "$347",
+                "duration": "5 weeks",
+                "level": "All Levels",
+                "features": ["Supply/Demand Zones", "Imbalance Trading", "Fair Value Gaps", "Mitigation Blocks"],
+                "image": "https://picsum.photos/400/250?random=103",
+                "alt": "SP Model Supply Demand Course"
+            },
+            {
+                "id": 4,
+                "title": "SK (Swing Trading) Strategy",
+                "description": "Professional swing trading approach combining multiple time frame analysis with precise entry techniques.",
+                "price": "$297",
+                "duration": "4 weeks",
+                "level": "Intermediate",
+                "features": ["Multi-Timeframe Analysis", "Swing Points", "Momentum Trading", "Risk/Reward Optimization"],
+                "image": "https://picsum.photos/400/250?random=104",
+                "alt": "Swing Trading Strategy Course"
+            },
+            {
+                "id": 5,
+                "title": "Advanced Risk Management",
+                "description": "Comprehensive risk management system including position sizing, stop loss strategies, and portfolio management.",
+                "price": "$247",
+                "duration": "3 weeks",
+                "level": "All Levels",
+                "features": ["Position Sizing", "Stop Loss Strategies", "Portfolio Management", "Psychology of Risk"],
+                "image": "https://picsum.photos/400/250?random=105",
+                "alt": "Risk Management Course"
+            },
+            {
+                "id": 6,
+                "title": "Complete Trading Bundle",
+                "description": "All courses + mentorship. The ultimate package for serious traders wanting to master every aspect of professional trading.",
+                "price": "$1,197",
+                "duration": "12 weeks",
+                "level": "All Levels",
+                "features": ["All 5 Courses", "1-on-1 Mentorship", "Trading Community Access", "Lifetime Updates"],
+                "image": "https://picsum.photos/400/250?random=106",
+                "alt": "Complete Trading Bundle"
+            }
+        ];
+
+        const categoriesData = [
+            {
+                "title": "ICT Methodology",
+                "description": "Inner Circle Trader concepts focusing on market structure and institutional order flow.",
+                "icon": "fas fa-project-diagram",
+                "color": "bg-blue-100 text-blue-600"
+            },
+            {
+                "title": "Smart Money Concepts",
+                "description": "Understanding how banks and institutions manipulate retail traders.",
+                "icon": "fas fa-money-check-alt",
+                "color": "bg-green-100 text-green-600"
+            },
+            {
+                "title": "SP Model",
+                "description": "Supply and demand based trading with imbalance and fair value gaps.",
+                "icon": "fas fa-balance-scale",
+                "color": "bg-purple-100 text-purple-600"
+            },
+            {
+                "title": "Swing Trading (SK)",
+                "description": "Multi-timeframe swing trading strategies for capturing larger moves.",
+                "icon": "fas fa-wave-square",
+                "color": "bg-orange-100 text-orange-600"
+            }
+        ];
+
+        const riskFeaturesData = [
+            {
+                "title": "Position Sizing Calculator",
+                "description": "Learn to calculate optimal position sizes based on account size and risk tolerance.",
+                "icon": "fas fa-calculator"
+            },
+            {
+                "title": "Stop Loss Strategies",
+                "description": "Multiple stop loss techniques including trailing stops, volatility-based stops, and time-based exits.",
+                "icon": "fas fa-shield-alt"
+            },
+            {
+                "title": "Risk/Reward Optimization",
+                "description": "How to identify and execute trades with minimum 1:2 risk/reward ratios.",
+                "icon": "fas fa-chart-line"
+            },
+            {
+                "title": "Trading Psychology",
+                "description": "Mental frameworks to maintain discipline and avoid emotional trading decisions.",
+                "icon": "fas fa-brain"
+            }
+        ];
+
+        const testimonialsData = [
+            {
+                "name": "Ahmed R.",
+                "role": "Forex Trader",
+                "text": "The ICT course completely transformed my understanding of market structure. My win rate improved from 45% to 68% in just 3 months.",
+                "image": "https://picsum.photos/100/100?random=201",
+                "rating": 5
+            },
+            {
+                "name": "Sarah M.",
+                "role": "Crypto Trader",
+                "description": "The risk management course saved my account. I learned how to protect capital during volatile market conditions.",
+                "image": "https://picsum.photos/100/100?random=202",
+                "rating": 5
+            },
+            {
+                "name": "James K.",
+                "role": "Stock Trader",
+                "description": "SP Model gave me a clear framework for identifying high-probability supply and demand zones. Highly recommended!",
+                "image": "https://picsum.photos/100/100?random=203",
+                "rating": 5
+            }
+        ];
+
+        const faqData = [
+            {
+                "question": "Do I need prior trading experience?",
+                "answer": "Our courses are designed for all levels. Beginners start with foundational concepts, while intermediate/advanced traders dive deeper into specific methodologies."
+            },
+            {
+                "question": "How long do I have access to the courses?",
+                "answer": "You get lifetime access to all course materials, including future updates and additions to the content."
+            },
+            {
+                "question": "Is there a money-back guarantee?",
+                "answer": "Yes, we offer a 30-day money-back guarantee if you're not satisfied with the course content."
+            },
+            {
+                "question": "Do you provide trading signals?",
+                "answer": "No, we teach you how to fish rather than giving you fish. Our focus is on education, not signal services."
+            },
+            {
+                "question": "What markets do these strategies work on?",
+                "answer": "The concepts taught work across all liquid markets: Forex, Stocks, Crypto, Futures, and Commodities."
+            }
+        ];
+
+        const footerLinks1 = [
+            { "label": "Home", "href": "#home" },
+            { "label": "About Us", "href": "#about" },
+            { "label": "Contact", "href": "#contact" },
+            { "label": "Blog", "href": "#blog" }
+        ];
+
+        const footerLinks2 = [
+            { "label": "ICT Course", "href": "#ict" },
+            { "label": "SMC Course", "href": "#smc" },
+            { "label": "SP Model", "href": "#sp" },
+            { "label": "SK Strategy", "href": "#sk" },
+            { "label": "Risk Management", "href": "#risk" }
+        ];
+
+        // Reusable Render Functions
+        function renderNavigation(items) {
+            return items.map(item => 
+                `<li><a href="${item.href}" class="text-gray-700 hover:text-primary font-medium flex items-center space-x-2"><i class="${item.icon}"></i><span>${item.label}</span></a></li>`
+            ).join("");
+        }
+
+        function renderCourses(courses) {
+            return courses.map(course => 
+                `<div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <img src="${course.image}" alt="${course.alt}" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold text-secondary">${course.title}</h3>
+                            <span class="bg-primary text-white text-sm font-bold px-3 py-1 rounded">${course.price}</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">${course.description}</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${course.features.map(feature => `<span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded">${feature}</span>`).join("")}
+                        </div>
+                        <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                            <span><i class="far fa-clock mr-1"></i> ${course.duration}</span>
+                            <span><i class="fas fa-signal mr-1"></i> ${course.level}</span>
+                        </div>
+                        <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition course-enroll" data-id="${course.id}">Enroll Now</button>
+                    </div>
+                </div>`
+            ).join("");
+        }
+
+        function renderCategories(categories) {
+            return categories.map(category => 
+                `<div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 card-hover">
+                    <div class="${category.color} w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="${category.icon} text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-2">${category.title}</h3>
+                    <p class="text-gray-600">${category.description}</p>
+                </div>`
+            ).join("");
+        }
+
+        function renderRiskFeatures(features) {
+            return features.map(feature => 
+                `<div class="flex items-start space-x-4">
+                    <div class="bg-accent text-white w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="${feature.icon} text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">${feature.title}</h4>
+                        <p class="text-gray-300">${feature.description}</p>
+                    </div>
+                </div>`
+            ).join("");
+        }
+
+        function renderTestimonials(testimonials) {
+            return testimonials.map(testimonial => 
+                `<div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="${testimonial.image}" alt="${testimonial.name}" class="w-12 h-12 rounded-full mr-4" loading="lazy">
+                        <div>
+                            <h4 class="font-bold text-secondary">${testimonial.name}</h4>
+                            <p class="text-gray-600 text-sm">${testimonial.role}</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"${testimonial.text || testimonial.description}"</p>
+                    <div class="flex text-yellow-400">
+                        ${Array(5).fill('<i class="fas fa-star"></i>').join('')}
+                    </div>
+                </div>`
+            ).join("");
+        }
+
+        function renderFAQ(faqs) {
+            return faqs.map((faq, index) => 
+                `<div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-question w-full text-left p-4 bg-gray-50 hover:bg-gray-100 font-semibold text-secondary flex justify-between items-center" data-index="${index}">
+                        <span>${faq.question}</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden p-4 bg-white">
+                        <p class="text-gray-600">${faq.answer}</p>
+                    </div>
+                </div>`
+            ).join("");
+        }
+
+        function renderFooterLinks(items) {
+            return items.map(item => 
+                `<li><a href="${item.href}" class="hover:text-accent-light transition">${item.label}</a></li>`
+            ).join("");
+        }
+
+        // Initialize Page Content
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render Navigation
+            document.getElementById('nav-menu').innerHTML = renderNavigation(navigationData);
+            document.getElementById('mobile-nav-menu').innerHTML = renderNavigation(navigationData);
+            
+            // Render Courses
+            document.getElementById('courses-grid').innerHTML = renderCourses(coursesData);
+            
+            // Render Categories
+            document.getElementById('categories-grid').innerHTML = renderCategories(categoriesData);
+            
+            // Render Risk Features
+            document.getElementById('risk-features').innerHTML = renderRiskFeatures(riskFeaturesData);
+            
+            // Render Testimonials
+            document.getElementById('testimonials-grid').innerHTML = renderTestimonials(testimonialsData);
+            
+            // Render FAQ
+            document.getElementById('faq-list').innerHTML = renderFAQ(faqData);
+            
+            // Render Footer Links
+            document.getElementById('footer-links-1').innerHTML = renderFooterLinks(footerLinks1);
+            document.getElementById('footer-links-2').innerHTML = renderFooterLinks(footerLinks2);
+            
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.className = 'fas fa-bars';
+                } else {
+                    icon.className = 'fas fa-times';
+                }
+            });
+            
+            // FAQ Toggle Functionality
+            document.querySelectorAll('.faq-question').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    const answer = document.querySelectorAll('.faq-answer')[index];
+                    const icon = this.querySelector('i');
+                    
+                    answer.classList.toggle('hidden');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+            
+            // Course Enrollment Buttons
+            document.querySelectorAll('.course-enroll').forEach(button => {
+                button.addEventListener('click', function() {
+                    const courseId = this.getAttribute('data-id');
+                    const course = coursesData.find(c => c.id == courseId);
+                    alert(`Enrolling in: ${course.title}\nPrice: ${course.price}\n\nYou will be redirected to the checkout page.`);
+                });
+            });
+            
+            // Main CTA Button
+            document.getElementById('enroll-cta').addEventListener('click', function() {
+                alert('Redirecting to course selection page...');
+            });
+            
+            // Smooth Scrolling for Navigation Links
+            document.addEventListener('click', function(event) {
+                if (event.target.matches('a[href^="#"]')) {
+                    event.preventDefault();
+                    const targetId = event.target.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                            mobileMenuBtn.querySelector('i').className = 'fas fa-bars';
+                        }
+                    }
+                }
+            });
+            
+            // Add rotate-180 class to Tailwind config dynamically
+            const style = document.createElement('style');
+            style.textContent = '.rotate-180 { transform: rotate(180deg); }';
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
